@@ -4,9 +4,9 @@
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
 ![Status](https://img.shields.io/badge/Status-Stable-green)
 
-A simple WoW WOTLK v3.3.5a addon that supports macros with a 1024 character limit.
+A simple WoW WOTLK v3.3.5a addon that supports macros with a 1024 character limit, and you can also easily search for icons.
 
-<img width="488" height="613" alt="Captura de tela 2025-11-26 114409" src="https://github.com/user-attachments/assets/3cde5f29-bd42-411f-9fcd-a96a0f5bc1c0" />
+<img width="1084" height="759" alt="Captura de tela 2026-06-17 153056" src="https://github.com/user-attachments/assets/2d1cb5ec-008c-46ac-bd03-6a743b28eb31" />
 
 ## Installation
 
