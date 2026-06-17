@@ -16,5 +16,5 @@ A simple WoW WOTLK v3.3.5a addon that supports macros with a 1024 character limi
 
 ## Note
 
-I am learning the Lua programming language gradually. I am not a professional or experienced developer/programmer; therefore, the content presented here is for educational purposes only and is not intended to violate any terms of use.
-If there is any problem with the posted content, feel free to contact me and I will remove the content immediately, provided the irregularity is proven.
+Learning to program little by little, if you suddenly find this project useful, consider buying me a coffee. Thanks!
+<a href="https://www.buymeacoffee.com/asmbrv" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
