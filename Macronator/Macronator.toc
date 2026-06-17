@@ -1,7 +1,8 @@
 ## Interface: 30300
 ## Title: Macronator
-## Notes: Macros now have a limit of 1024 characters.
+## Notes: Macros have a limit of 1024 characters, and you can also easily search for icons.
 ## Author: .asm
 ## Version: 1.0
 ## SavedVariables: StoredMacros, StoredMacrosPerCharacter
 Macronator.lua
+IconSearch.lua
