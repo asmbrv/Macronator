@@ -17,4 +17,5 @@ A simple WoW WOTLK v3.3.5a addon that supports macros with a 1024 character limi
 ## Note
 
 Learning to program little by little, if you suddenly find this project useful, consider buying me a coffee. Thanks!
+
 <a href="https://www.buymeacoffee.com/asmbrv" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
