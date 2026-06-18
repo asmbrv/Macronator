@@ -13,9 +13,3 @@ A simple WoW WOTLK v3.3.5a addon that supports macros with a 1024 character limi
 1. Download the [latest package](https://github.com/asmbrv/macronator/releases/tag/Lastest).
 2. Extract the ZIP file to your `Interface\AddOns` folder.
 3. Open the macro panel via Menu > Macros, and have fun.
-
-## Note
-
-Learning to program little by little, if you suddenly find this project useful, consider buying me a coffee. Thanks!
-
-<a href="https://www.buymeacoffee.com/asmbrv" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
