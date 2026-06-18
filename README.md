@@ -1,4 +1,4 @@
-# Macronator for WotLK 3.3.5a
+# Macronator
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
