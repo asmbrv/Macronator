@@ -18,6 +18,8 @@ f:SetScript("OnEvent", function(self, event, addon)
     search:SetSize(106, 22)
     search:SetPoint("BOTTOMLEFT", MacroPopupFrame, "BOTTOMLEFT", 18, 12)
     search:SetAutoFocus(false)
+    -- Keep the search limit consistent even before the layout module reapplies it.
+    search:SetMaxLetters(16)
 
     --local label = search:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     --label:SetPoint("BOTTOMLEFT", search, "BOTTOMLEFT", 0, -10)
@@ -26,9 +28,11 @@ f:SetScript("OnEvent", function(self, event, addon)
     -- 3. Função de Filtragem (Lógica extraída de IconChoice_RebuildFilteredIcons)
     local function RebuildFilter()
         local text = search:GetText():lower()
+        FauxScrollFrame_SetOffset(MacroPopupScrollFrame, 0)
+        MacroPopupScrollFrameScrollBar:SetValue(0)
         wipe(filteredIcons)
         for i, path in ipairs(allIcons) do
-            if text == "" or path:lower():find(text) then
+            if type(path) == "string" and (text == "" or path:lower():find(text, 1, true)) then
                 table.insert(filteredIcons, i)
             end
         end
@@ -41,8 +45,8 @@ f:SetScript("OnEvent", function(self, event, addon)
         eb:ClearFocus()
     end)
 
-    -- 4. Hook da função de atualização do Grid
-    -- Substituímos a lógica padrão para ler da nossa tabela filteredIcons
+    -- This updater is an intentional owner: the stock 3.3.5a routine rewrites the name box on refresh and assumes unfiltered icon IDs.
+    -- Filtering also needs a custom mapping from visible grid positions back to real icon IDs.
     MacroPopupFrame_Update = function()
         local numIcons = #filteredIcons
         local offset = FauxScrollFrame_GetOffset(MacroPopupScrollFrame)
@@ -56,8 +60,10 @@ f:SetScript("OnEvent", function(self, event, addon)
                 local realIndex = filteredIcons[index]
                 icon:SetTexture(allIcons[realIndex])
                 
-                -- Define o ID real do ícone para que a Blizzard saiba qual foi selecionado
-                button:SetID(realIndex) 
+                -- Keep the visible slot ID: Blizzard's click handler normally adds
+                -- the scroll offset itself. The replacement click handler below maps
+                -- that filtered position to the actual macro icon ID.
+                button:SetID(i)
                 button:Show()
 
                 if MacroPopupFrame.selectedIcon == realIndex then
@@ -66,8 +72,17 @@ f:SetScript("OnEvent", function(self, event, addon)
                     button:SetChecked(false)
                 end
             else
-                button:SetID(0)
+                button:SetID(i)
                 button:Hide()
+            end
+
+            if not button.macronatorSearchClickHooked then
+                button:SetScript("OnClick", function(self)
+                    local filteredIndex = FauxScrollFrame_GetOffset(MacroPopupScrollFrame) * NUM_ICONS_PER_ROW + self:GetID()
+                    local realIcon = filteredIcons[filteredIndex]
+                    if realIcon then MacroPopupButton_SelectTexture(realIcon) end
+                end)
+                button.macronatorSearchClickHooked = true
             end
         end
 

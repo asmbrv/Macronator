@@ -1,8 +1,11 @@
 ## Interface: 30300
 ## Title: Macronator
-## Notes: Macros have a limit of 1024 characters, and you can also easily search for icons.
+## Notes: Macros support up to 1023 bytes, and you can also easily search for icons.
 ## Author: .asm
-## Version: 1.0
+## Version: 1.2
 ## SavedVariables: StoredMacros, StoredMacrosPerCharacter
+## SavedVariablesPerCharacter: MacronatorVirtualCharacterMacros
+## OptionalDeps: DragonUI
 Macronator.lua
 IconSearch.lua
+MacronatorLayout.lua

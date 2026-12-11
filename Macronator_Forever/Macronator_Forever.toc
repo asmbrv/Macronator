@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: Macronator - Forever Style
+## Notes: Optional Forever layout and art; takes over the macro window when loaded.
+## Author: .asm
+## Version: 1.2
+## Dependencies: Macronator
+## LoadOnDemand: 0
+
+MacronatorForeverSkin.lua
